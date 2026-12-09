@@ -1,0 +1,43 @@
+# -*- mode: gitignore; -*-
+
+# Native compilation and bytecode
+/eln-cache/
+*.eln
+*.elc
+
+# Downloaded packages
+/elpa/
+/straight/
+.cask/
+dist/
+
+# Backups, auto-save, and lockfiles
+*~
+\#*\#
+.\#*
+/auto-save-list/
+/backups/
+/auto-save/
+/.emacs.desktop
+/.emacs.desktop.lock
+
+# History, sessions, and local state
+/history
+/places
+/recentf
+/bookmarks
+/transient/
+/network-security.data
+/server/
+/tramp
+/eshell/history
+/eshell/lastdir
+/tree-sitter/
+
+# Temporary mode files (Org, Flymake, Flycheck, RefTeX, AUCTeX)
+.org-id-locations
+*_archive
+*_flymake.*
+flycheck_*.el
+*.rel
+/auto/
