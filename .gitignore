@@ -41,3 +41,6 @@ dist/
 flycheck_*.el
 *.rel
 /auto/
+
+# Anything else I find along the way
+url/
