@@ -1,6 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 
 (keymap-global-set "M--" (lambda () (interactive) (insert "—")))
+(keymap-global-set "C-c l" #'eduhoff/toggle-spell-language)
 
 ;; Multiple cursors
 (setq mc/list-file (locate-user-emacs-file ".mc-lists.el"))

@@ -7,6 +7,18 @@
 (unless (file-exists-p ispell-personal-dictionary)
   (write-region "" nil ispell-personal-dictionary))
 
-(add-hook 'org-mode-hook #'flyspell-mode)
+(add-hook 'text-mode-hook #'flyspell-mode)
+(add-hook 'prog-mode-hook #'flyspell-prog-mode)
+
+(defun eduhoff/toggle-spell-language ()
+  "Toggle the spell-check dictionary for the current buffer between pt_BR and en_US."
+  (interactive)
+  (let ((next-dict (if (string= (or ispell-local-dictionary ispell-dictionary) "pt_BR")
+                       "en_US"
+                     "pt_BR")))
+    (ispell-change-dictionary next-dict)
+    (when (bound-and-true-p flyspell-mode)
+      (flyspell-buffer))
+    (message "Spell-check dictionary switched to: %s" next-dict)))
 
 (provide 'init-spell)
